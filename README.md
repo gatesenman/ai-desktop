@@ -46,7 +46,25 @@ npm run build
 
 ## 文档
 
-- [源码 README](README.original.md)
+- [深色](screenshot-fences-dark.png)
+- [浅色](screenshot-fences-light.png)
+- [AI](screenshot-ai.png)
+- [命令栏](screenshot-command.png)
+- [规则](screenshot-rules.png)
+- [简报](screenshot-briefing.png)
+- [清理](screenshot-cleanup.png)
+- [重命名](screenshot-rename.png)
+- [页](screenshot-pages.png)
+- [AI 功能规划（PRD）](docs/AI功能规划.md)
+- [PDF](docs/AI功能规划.pdf)
+- [Fences 调研笔记](docs/Fences调研.md)
+- [`docs/Fences对齐清单.md`](docs/Fences对齐清单.md)
+- [与 Stardock Fences 的功能对齐](Fences对齐清单.md)
+
+
+## 贡献
+
+欢迎通过 Issue 和 Pull Request 参与，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。安全问题请按 [SECURITY.md](SECURITY.md) 私下报告。参与时请遵守 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
 
 ## 许可证
 
@@ -104,9 +122,24 @@ See that directory's README for details.
 
 ## Documentation
 
-- [源码 README](README.original.md)
+- [深色](screenshot-fences-dark.png)
+- [浅色](screenshot-fences-light.png)
+- [AI](screenshot-ai.png)
+- [命令栏](screenshot-command.png)
+- [规则](screenshot-rules.png)
+- [简报](screenshot-briefing.png)
+- [清理](screenshot-cleanup.png)
+- [重命名](screenshot-rename.png)
+- [页](screenshot-pages.png)
+- [AI 功能规划（PRD）](docs/AI功能规划.md)
+- [PDF](docs/AI功能规划.pdf)
+- [Fences 调研笔记](docs/Fences调研.md)
+- [`docs/Fences对齐清单.md`](docs/Fences对齐清单.md)
+
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Please report vulnerabilities privately via [SECURITY.md](SECURITY.md). This project follows [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## License
 
 `package.json` declares MIT. There is no LICENSE file at the repository root.
-

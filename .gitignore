@@ -4,3 +4,17 @@ out/
 release/
 *.log
 dist-test/
+
+# Additional hygiene
+.DS_Store
+Thumbs.db
+.env
+.env.local
+.env.*.local
+target/
+logs/
+.venv/
+__pycache__/
+coverage/
+!.env.example
+!.env.example.*
