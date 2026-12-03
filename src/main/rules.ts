@@ -126,7 +126,7 @@ export function condMatches(c: RuleCond, it: DesktopItem, now = Date.now()): boo
   switch (c.field) {
     case 'ext': {
       const exts = v.toLowerCase().split(/[,，\s]+/).filter(Boolean).map((e) => (e.startsWith('.') ? e : '.' + e));
-      const hit = !it.isDir && exts.includes(it.ext);
+      const hit = !it.isDir && exts.includes(String(it.ext || '').toLowerCase());
       return c.op === 'notin' ? !hit : hit;
     }
     case 'name':

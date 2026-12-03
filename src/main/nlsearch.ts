@@ -201,7 +201,7 @@ export function localNLSearch(items: DesktopItem[], q: string, limit = 30): Sear
     if (pq.from !== undefined && !(it.mtime >= pq.from && it.mtime < (pq.to ?? Infinity))) continue;
     const typeOk =
       (!pq.exts && !pq.categories) ||
-      (pq.exts?.includes(it.ext) ?? false) ||
+      (pq.exts?.includes(String(it.ext || '').toLowerCase()) ?? false) ||
       (pq.categories?.includes(it.category) ?? false);
     if (!typeOk) continue;
     let score = 1;
