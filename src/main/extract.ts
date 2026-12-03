@@ -1,7 +1,7 @@
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 
-const TEXT_EXT = new Set(['.txt', '.md', '.csv', '.json', '.log', '.xml', '.html', '.htm', '.ini', '.yaml', '.yml', '.js', '.ts', '.py', '.java', '.c', '.cpp', '.h', '.cs', '.go', '.rs', '.sql', '.bat', '.ps1', '.sh']);
+const TEXT_EXT = new Set(['.txt', '.md', '.markdown', '.csv', '.json', '.jsonc', '.log', '.xml', '.html', '.htm', '.ini', '.yaml', '.yml', '.js', '.jsx', '.mjs', '.cjs', '.ts', '.tsx', '.py', '.java', '.c', '.cpp', '.h', '.cs', '.go', '.rs', '.sql', '.bat', '.ps1', '.sh']);
 export const SUMMARIZABLE = new Set([...TEXT_EXT, '.pdf', '.docx']);
 
 export function canSummarize(p: string): boolean {
