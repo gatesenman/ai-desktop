@@ -53,7 +53,8 @@ export async function extractText(p: string, maxChars = 15000): Promise<{ text: 
   } else {
     throw new Error('暂不支持该文件类型（支持 txt/md/csv/代码/pdf/docx）');
   }
-  text = text.replace(/\r/g, '').replace(/\n{3,}/g, '\n\n').trim();
+  // \r\n 与旧 Mac 的孤立 \r 都应变成换行；直接删掉 \r 会把两行粘成一行
+  text = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
   if (!text) throw new Error('未能从文件中提取到文本（可能是扫描版 PDF）');
   const truncated = text.length > maxChars;
   return { text: truncated ? text.slice(0, maxChars) : text, truncated };
