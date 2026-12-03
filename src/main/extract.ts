@@ -9,8 +9,13 @@ export function canSummarize(p: string): boolean {
 }
 
 function decodeText(buf: Buffer): string {
-  // UTF-8 with BOM / UTF-16LE BOM; fall back to GBK (common for Chinese Windows files)
-  if (buf[0] === 0xff && buf[1] === 0xfe) return new TextDecoder('utf-16le').decode(buf);
+  // UTF-8 / UTF-16 LE&BE with BOM; fall back to GBK (common for Chinese Windows files)
+  if (buf.length >= 2 && buf[0] === 0xff && buf[1] === 0xfe) {
+    return new TextDecoder('utf-16le').decode(buf).replace(/^\uFEFF/, '');
+  }
+  if (buf.length >= 2 && buf[0] === 0xfe && buf[1] === 0xff) {
+    return new TextDecoder('utf-16be').decode(buf).replace(/^\uFEFF/, '');
+  }
   const utf8 = new TextDecoder('utf-8', { fatal: false }).decode(buf);
   const bad = (utf8.match(/\uFFFD/g) || []).length;
   if (bad > 5) {
