@@ -21,15 +21,16 @@ function startOfWeek(d: Date): number {
 }
 
 const TYPE_WORDS: { re: RegExp; exts?: string[]; cats?: Category[] }[] = [
-  { re: /pdf/i, exts: ['.pdf'] },
-  { re: /word|docx?|文档稿/i, exts: ['.doc', '.docx', '.wps'] },
-  { re: /excel|xlsx?|表格|报表/i, exts: ['.xls', '.xlsx', '.csv', '.et'] },
-  { re: /ppt|幻灯片|演示文稿|课件/i, exts: ['.ppt', '.pptx', '.dps'] },
-  { re: /图片|照片|截图|相片|图像|png|jpe?g/i, cats: ['image'] },
-  { re: /视频|录像|影片|电影|mp4/i, cats: ['video'] },
-  { re: /音乐|歌曲|音频|录音|mp3/i, cats: ['audio'] },
-  { re: /压缩包|压缩文件|zip|rar|7z/i, cats: ['archive'] },
-  { re: /程序|软件|快捷方式|应用|安装包|exe/i, cats: ['program'] },
+  // 英文类型词必须按词边界匹配，否则 password 会被当成 Word、exercise 会被当成 exe
+  { re: /(?<![a-z0-9])pdf(?![a-z0-9])/i, exts: ['.pdf'] },
+  { re: /文档稿|(?<![a-z0-9])(?:word|docx?)(?![a-z0-9])/i, exts: ['.doc', '.docx', '.wps'] },
+  { re: /表格|报表|(?<![a-z0-9])(?:excel|xlsx?)(?![a-z0-9])/i, exts: ['.xls', '.xlsx', '.csv', '.et'] },
+  { re: /幻灯片|演示文稿|课件|(?<![a-z0-9])ppt(?:x)?(?![a-z0-9])/i, exts: ['.ppt', '.pptx', '.dps'] },
+  { re: /图片|照片|截图|相片|图像|(?<![a-z0-9])(?:png|jpe?g)(?![a-z0-9])/i, cats: ['image'] },
+  { re: /视频|录像|影片|电影|(?<![a-z0-9])mp4(?![a-z0-9])/i, cats: ['video'] },
+  { re: /音乐|歌曲|音频|录音|(?<![a-z0-9])mp3(?![a-z0-9])/i, cats: ['audio'] },
+  { re: /压缩包|压缩文件|(?<![a-z0-9])(?:zip|rar|7z)(?![a-z0-9])/i, cats: ['archive'] },
+  { re: /程序|软件|快捷方式|应用|安装包|(?<![a-z0-9])exe(?![a-z0-9])/i, cats: ['program'] },
   { re: /文件夹|目录/i, cats: ['folder'] },
   { re: /文档|文件稿|资料/i, cats: ['doc'] },
 ];
