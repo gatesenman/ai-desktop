@@ -11,6 +11,7 @@
     "smoke": "node scripts/build.mjs && electron . --smoke-test --no-sandbox",
     "check:emoji": "python3 scripts/check-emoji.py",
     "test": "node scripts/test-unit.mjs",
+    "test:node": "node --import ./tests/node/register.mjs --test tests/node/*.node-test.mjs",
     "build:helper": "bash scripts/build-helper.sh"
   },
   "author": "Allen Thompson",

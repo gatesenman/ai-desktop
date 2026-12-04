@@ -1,7 +1,7 @@
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 
-const TEXT_EXT = new Set(['.txt', '.md', '.csv', '.json', '.log', '.xml', '.html', '.htm', '.ini', '.yaml', '.yml', '.js', '.ts', '.py', '.java', '.c', '.cpp', '.h', '.cs', '.go', '.rs', '.sql', '.bat', '.ps1', '.sh']);
+const TEXT_EXT = new Set(['.txt', '.md', '.markdown', '.csv', '.json', '.jsonc', '.log', '.xml', '.html', '.htm', '.ini', '.yaml', '.yml', '.js', '.jsx', '.mjs', '.cjs', '.ts', '.tsx', '.py', '.java', '.c', '.cpp', '.h', '.cs', '.go', '.rs', '.sql', '.bat', '.ps1', '.sh']);
 export const SUMMARIZABLE = new Set([...TEXT_EXT, '.pdf', '.docx']);
 
 export function canSummarize(p: string): boolean {
@@ -9,8 +9,13 @@ export function canSummarize(p: string): boolean {
 }
 
 function decodeText(buf: Buffer): string {
-  // UTF-8 with BOM / UTF-16LE BOM; fall back to GBK (common for Chinese Windows files)
-  if (buf[0] === 0xff && buf[1] === 0xfe) return new TextDecoder('utf-16le').decode(buf);
+  // UTF-8 / UTF-16 LE&BE with BOM; fall back to GBK (common for Chinese Windows files)
+  if (buf.length >= 2 && buf[0] === 0xff && buf[1] === 0xfe) {
+    return new TextDecoder('utf-16le').decode(buf).replace(/^\uFEFF/, '');
+  }
+  if (buf.length >= 2 && buf[0] === 0xfe && buf[1] === 0xff) {
+    return new TextDecoder('utf-16be').decode(buf).replace(/^\uFEFF/, '');
+  }
   const utf8 = new TextDecoder('utf-8', { fatal: false }).decode(buf);
   const bad = (utf8.match(/\uFFFD/g) || []).length;
   if (bad > 5) {
@@ -53,7 +58,8 @@ export async function extractText(p: string, maxChars = 15000): Promise<{ text: 
   } else {
     throw new Error('暂不支持该文件类型（支持 txt/md/csv/代码/pdf/docx）');
   }
-  text = text.replace(/\r/g, '').replace(/\n{3,}/g, '\n\n').trim();
+  // \r\n 与旧 Mac 的孤立 \r 都应变成换行；直接删掉 \r 会把两行粘成一行
+  text = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
   if (!text) throw new Error('未能从文件中提取到文本（可能是扫描版 PDF）');
   const truncated = text.length > maxChars;
   return { text: truncated ? text.slice(0, maxChars) : text, truncated };
