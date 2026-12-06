@@ -41,11 +41,11 @@ npm run build
 - [清理](screenshot-cleanup.png)
 - [重命名](screenshot-rename.png)
 - [頁](screenshot-pages.png)
-- [AI 功能規劃（PRD）](docs/AI功能規劃.md)
-- [PDF](docs/AI功能規劃.pdf)
-- [Fences 調研筆記](docs/Fences調研.md)
-- [`docs/Fences對齊清單.md`](docs/Fences對齊清單.md)
-- [與 Stardock Fences 的功能對齊](Fences對齊清單.md)
+- [AI 功能規劃（PRD）](docs/AI功能规划.md)
+- [PDF](docs/AI功能规划.pdf)
+- [Fences 調研筆記](docs/Fences调研.md)
+- [`docs/Fences對齊清單.md`](docs/Fences对齐清单.md)
+- [與 Stardock Fences 的功能對齊](Fences对齐清单.md)
 
 歡迎通過 Issue 和 Pull Request 參與，詳見 [CONTRIBUTING.md](CONTRIBUTING.md)。安全問題請按 [SECURITY.md](SECURITY.md) 私下報告。參與時請遵守 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
 
